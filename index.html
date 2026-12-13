@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DramaVerse AI — AI Drama Creator</title>
+<style>
+:root{--bg:#0d0b14;--panel:#171421;--panel2:#211b30;--line:#342b46;--text:#f6f1ff;--muted:#b8adc9;--accent:#b99aff;--accent2:#f2b8d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#302044 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5%,calc((100% - 1120px)/2));border-bottom:1px solid #ffffff16;position:sticky;top:0;background:#0d0b14eF;backdrop-filter:blur(14px);z-index:2}
+.brand{font-weight:850;letter-spacing:.06em}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:30px}
+main{max-width:1120px;margin:34px auto;padding:0 18px}.hero{padding:30px 0 22px}.eyebrow{color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:12px 0}.sub{color:var(--muted);max-width:650px}
+.layout{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);gap:18px;margin-top:24px}
+.card{background:linear-gradient(145deg,#1c1728,#14111d);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0003}
+h2{font-size:18px;margin:0 0 16px}.field{margin:14px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+input,textarea,select{width:100%;background:#100e18;color:var(--text);border:1px solid #403651;border-radius:11px;padding:12px 13px;font:inherit;outline:none}
+textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:12px 16px;font:700 14px system-ui;cursor:pointer}
+.primary{background:linear-gradient(100deg,#b99aff,#f2b8d8);color:#21152d;width:100%;margin-top:8px}.secondary{background:#2a2338;color:var(--text);border:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:30px;color:var(--muted);font-size:12px;cursor:pointer}.pill.active{background:#392b50;border-color:var(--accent);color:#fff}
+.output{min-height:320px;white-space:pre-wrap;color:#e9e1f3;background:#100e18;border:1px solid #342b46;border-radius:13px;padding:16px;font-size:14px}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}.actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}.actions button{flex:1}
+footer{text-align:center;color:#827890;font-size:12px;padding:28px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{padding:14px 18px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">DRAMAVERSE <span>AI</span></div><div class="tag">YOUR STORY STUDIO</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Create • Imagine • Direct</div><h1>Your next Filipino drama<br><span style="color:var(--accent)">starts here.</span></h1><p class="sub">Build characters, shape emotional storylines, and draft episode scenes with your own AI drama workspace.</p></section>
+<div class="layout">
+<section class="card">
+<h2>✦ Create a new drama</h2>
+<div class="field"><label>Drama title (optional)</label><input id="title" placeholder="e.g. When the CEO Fell"></div>
+<div class="field"><label>Story idea</label><textarea id="idea" placeholder="A simple province girl discovers that the wealthy CEO she works for is connected to her family's past..."></textarea></div>
+<div class="row">
+<div class="field"><label>Genre</label><select id="genre"><option>Romance</option><option>Family Drama</option><option>Revenge</option><option>Comedy</option><option>Mystery</option><option>Romance & Suspense</option></select></div>
+<div class="field"><label>Language</label><select id="language"><option>Filipino / Taglish</option><option>Filipino</option><option>English</option></select></div>
+</div>
+<div class="row">
+<div class="field"><label>Number of episodes</label><select id="episodes"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
+<div class="field"><label>Drama style</label><select id="style"><option>Emotional and realistic</option><option>Suspenseful and cinematic</option><option>Light and heartwarming</option><option>Intense teleserye</option></select></div>
+</div>
+<div class="field"><label>What should the AI create?</label><div class="pills"><span class="pill active" data-mode="Story outline">Story outline</span><span class="pill" data-mode="Character profiles">Characters</span><span class="pill" data-mode="Episode script">Episode script</span><span class="pill" data-mode="Scene prompts">Scene prompts</span><span class="pill" data-mode="AI video prompts">AI video prompts</span></div></div>
+<button class="primary" id="generate">GENERATE DRAMA ✨</button>
+<p class="hint">Starter version: creates a structured sample locally. Connect an AI API securely to enable real AI generation.</p>
+</section>
+<section class="card">
+<h2>✧ Your creation</h2>
+<div id="output" class="output">Your generated drama will appear here.
+
+Tip: Enter a story idea, choose a genre, then tap Generate Drama.</div>
+<div class="actions"><button class="secondary" id="copy">Copy result</button><button class="secondary" id="download">Download .txt</button></div>
+<p class="hint" id="status" aria-live="polite">Ready when you are.</p>
+</section>
+</div>
+</main>
+<footer>DRAMAVERSE AI · Independent creator workspace</footer>
+<script>
+let mode="Story outline";
+document.querySelectorAll(".pill").forEach(p=>p.addEventListener("click",()=>{document.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));p.classList.add("active");mode=p.dataset.mode}));
+const $=id=>document.getElementById(id);
+$("generate").addEventListener("click",()=>{
+ const idea=$("idea").value.trim(); if(!idea){$("status").textContent="Please enter your story idea first."; $("idea").focus();return}
+ const title=$("title").value.trim()||"Untitled Filipino Drama";
+ const genre=$("genre").value,lang=$("language").value,episodes=$("episodes").value,style=$("style").value;
+ let result=`${title.toUpperCase()}\n${"=".repeat(title.length)}\n\nGENRE: ${genre}\nLANGUAGE: ${lang}\nEPISODES: ${episodes}\nSTYLE: ${style}\nOUTPUT: ${mode}\n\nSTORY IDEA\n${idea}\n\n`;
+ if(mode==="Story outline") result+=`SERIES PREMISE\nDevelop the idea into a ${genre.toLowerCase()} about characters whose choices create emotional consequences. Establish the central conflict early, reveal secrets gradually, and build toward a satisfying finale.\n\nEPISODE ARC\n${Array.from({length:Number(episodes)},(_,i)=>`Episode ${i+1}: ${["The Beginning","A Complication","Hidden Truths","A Difficult Choice","The Turning Point","Broken Trust","A New Revelation","The Biggest Risk","The Final Confrontation","A New Beginning"][i%10]}\nPurpose: Advance the central conflict and end with a compelling hook.`).join("\n\n")}`;
+ else if(mode==="Character profiles") result+=`CHARACTER DEVELOPMENT\n1. PROTAGONIST\nRole: Main character connected to the story idea.\nPersonality: Give them a clear strength, flaw, fear, and personal goal.\nAppearance: Define age range, hairstyle, clothing style, and distinctive visual details.\n\n2. SECOND LEAD\nRole: A character whose goals conflict with or complement the protagonist.\n\n3. ANTAGONIST\nRole: The source of pressure, secrets, or opposition.\n\nCONTINUITY RULE\nKeep each character's name, age, appearance, relationships, and personality consistent in every episode.`;
+ else if(mode==="Episode script") result+=`EPISODE 1 — SCRIPT DRAFT\n\nSCENE 1 — ESTABLISHING\n[WIDE SHOT] Establish the location, time of day, and mood.\n\n[MEDIUM SHOT]\nCHARACTER A: (emotion and action) Write natural ${lang} dialogue that reveals the immediate situation.\n\n[CLOSE-UP]\nCHARACTER B: Respond with a distinct voice and emotional reaction.\n\n[SCENE END]\nEnd with a reveal, unanswered question, or emotional turning point.\n\nNote: Expand this framework into a complete script with scene-specific dialogue and action.`;
+ else if(mode==="Scene prompts") result+=`SCENE-BY-SCENE VISUAL PLAN\n\nSCENE 1 — WIDE SHOT\nLocation: Choose a setting that supports the story.\nLighting: Cinematic, natural, motivated by the environment.\nAction: Show the characters' situation without revealing everything.\n\nSCENE 2 — MEDIUM SHOT\nFocus on the character's decision and body language.\n\nSCENE 3 — CLOSE-UP\nCapture a believable emotional reaction.\n\nCONTINUITY: Preserve wardrobe, hairstyle, facial features, props, location, and time of day between connected shots.`;
+ else result+=`AI VIDEO PROMPT DRAFT\nFormat: Vertical 9:16, photorealistic live-action, cinematic Filipino drama.\nScene: ${idea}\nCamera: Wide establishing shot → medium shot → close-up → reaction shot.\nPerformance: Natural acting, subtle facial expressions, believable movement.\nDialogue: Natural ${lang}; only the speaking character moves their lips.\nContinuity: Lock character identity, face, hair, wardrobe, and location across shots.\nAvoid: CGI look, subtitles, text overlays, watermarks, extra fingers, face changes, and unintended lip movement.\n\nCreate one scene at a time and review continuity before generating the next scene.`;
+ $("output").textContent=result; $("status").textContent="Sample draft created. Real AI connection is the next setup step.";
+});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("output").textContent);$("status").textContent="Copied!"}catch(e){$("status").textContent="Select and copy the text manually."}});
+$("download").addEventListener("click",()=>{const blob=new Blob([$("output").textContent],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="drama-draft.txt";a.click();URL.revokeObjectURL(a.href)});
+</script>
+</body></html>
